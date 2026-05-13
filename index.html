@@ -1,0 +1,399 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Level IV Review Session - Past Perfect & Simple Past</title>
+  <style>
+    :root {
+      --bg: #f7f3ec;
+      --ink: #1f2933;
+      --muted: #5f6c7b;
+      --accent: #8b1e3f;
+      --accent-2: #164e63;
+      --card: #ffffff;
+      --soft: #efe3d5;
+      --green: #2f6f4e;
+      --yellow: #f4c95d;
+    }
+
+    * { box-sizing: border-box; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      margin: 0;
+      font-family: Arial, Helvetica, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.5;
+    }
+
+    .deck {
+      width: 100%;
+    }
+
+    section {
+      min-height: 100vh;
+      padding: 56px 72px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      border-bottom: 6px solid rgba(0,0,0,0.05);
+      position: relative;
+    }
+
+    .slide-number {
+      position: absolute;
+      right: 32px;
+      bottom: 22px;
+      color: var(--muted);
+      font-size: 18px;
+    }
+
+    h1, h2, h3 { margin: 0 0 20px; line-height: 1.1; }
+
+    h1 {
+      font-size: clamp(46px, 6vw, 86px);
+      color: var(--accent);
+      max-width: 1000px;
+    }
+
+    h2 {
+      font-size: clamp(38px, 4.8vw, 68px);
+      color: var(--accent);
+    }
+
+    h3 {
+      font-size: clamp(26px, 3vw, 42px);
+      color: var(--accent-2);
+    }
+
+    p, li {
+      font-size: clamp(22px, 2.3vw, 34px);
+    }
+
+    .subtitle {
+      font-size: clamp(24px, 2.8vw, 40px);
+      color: var(--muted);
+      max-width: 950px;
+    }
+
+    .tag {
+      display: inline-block;
+      background: var(--accent);
+      color: white;
+      padding: 8px 16px;
+      border-radius: 999px;
+      font-weight: bold;
+      font-size: 22px;
+      margin-bottom: 20px;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 24px;
+      width: 100%;
+    }
+
+    .card {
+      background: var(--card);
+      border-radius: 24px;
+      padding: 28px;
+      box-shadow: 0 12px 28px rgba(0,0,0,0.08);
+      border: 1px solid rgba(0,0,0,0.06);
+    }
+
+    .soft {
+      background: var(--soft);
+      border-radius: 24px;
+      padding: 28px;
+    }
+
+    .example {
+      font-size: clamp(28px, 3vw, 44px);
+      font-weight: bold;
+      background: white;
+      padding: 30px;
+      border-left: 12px solid var(--accent);
+      border-radius: 18px;
+      box-shadow: 0 10px 24px rgba(0,0,0,0.06);
+    }
+
+    .small {
+      font-size: clamp(18px, 1.8vw, 26px);
+      color: var(--muted);
+    }
+
+    .highlight {
+      color: var(--accent);
+      font-weight: bold;
+    }
+
+    .blue {
+      color: var(--accent-2);
+      font-weight: bold;
+    }
+
+    ul, ol { margin-top: 10px; }
+    li { margin: 12px 0; }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      background: white;
+      border-radius: 18px;
+      overflow: hidden;
+      box-shadow: 0 10px 24px rgba(0,0,0,0.06);
+    }
+
+    th, td {
+      text-align: left;
+      padding: 22px;
+      border-bottom: 1px solid #ddd;
+      font-size: clamp(20px, 2vw, 30px);
+      vertical-align: top;
+    }
+
+    th {
+      background: var(--accent-2);
+      color: white;
+    }
+
+    .formula {
+      font-size: clamp(28px, 3vw, 44px);
+      background: var(--accent-2);
+      color: white;
+      padding: 28px;
+      border-radius: 24px;
+      font-weight: bold;
+      text-align: center;
+      margin-top: 24px;
+    }
+
+    .timeline {
+      display: flex;
+      gap: 18px;
+      flex-wrap: wrap;
+      margin-top: 20px;
+    }
+
+    .event {
+      background: white;
+      padding: 20px 24px;
+      border-radius: 18px;
+      font-size: clamp(20px, 2vw, 30px);
+      box-shadow: 0 8px 20px rgba(0,0,0,0.06);
+      border-top: 8px solid var(--yellow);
+      flex: 1 1 260px;
+    }
+
+    .teacher-note {
+      margin-top: 28px;
+      padding: 18px 24px;
+      background: rgba(139, 30, 63, 0.09);
+      border-left: 8px solid var(--accent);
+      border-radius: 14px;
+      font-size: 22px;
+      color: var(--muted);
+    }
+
+    .cover {
+      background: linear-gradient(135deg, #f7f3ec 0%, #efe3d5 55%, #e5d1be 100%);
+    }
+
+    .closing {
+      background: linear-gradient(135deg, #164e63 0%, #0f2f3c 100%);
+      color: white;
+    }
+
+    .closing h2, .closing h3 { color: white; }
+    .closing .card { color: var(--ink); }
+
+    @media print {
+      section { page-break-after: always; min-height: 100vh; }
+      body { background: white; }
+    }
+  </style>
+</head>
+<body>
+  <main class="deck">
+
+    <section class="cover">
+      <span class="tag">Universidad del Valle · English IV · B1</span>
+      <h1>Review Session</h1>
+      <p class="subtitle">Using <strong>Past Perfect</strong> and <strong>Simple Past</strong> to explain cause and effect in the recent academic strike.</p>
+      <div class="slide-number">1 / 11</div>
+    </section>
+
+    <section>
+      <h2>Today’s goal</h2>
+      <div class="soft">
+        <p>By the end of this session, you will be able to explain <span class="highlight">what happened</span>, <span class="highlight">why it happened</span>, and <span class="highlight">what happened next</span> using Past Perfect and Simple Past.</p>
+      </div>
+      <div class="example" style="margin-top: 32px;">
+        Academic activities were suspended because students <span class="highlight">had declared</span> a permanent assembly status.
+      </div>
+      <div class="slide-number">2 / 11</div>
+    </section>
+
+    <section>
+      <h2>Warm-up</h2>
+      <h3>Think · Pair · Share</h3>
+      <div class="card">
+        <p><strong>Question:</strong></p>
+        <p>What happened at Universidad del Valle during the recent academic strike?</p>
+      </div>
+      <ol>
+        <li>Think individually for 1 minute.</li>
+        <li>Discuss your ideas with a partner.</li>
+        <li>Share one idea with the class.</li>
+      </ol>
+      <div class="slide-number">3 / 11</div>
+    </section>
+
+    <section>
+      <h2>Language focus</h2>
+      <div class="grid">
+        <div class="card">
+          <h3>Simple Past</h3>
+          <p>Use it for a completed action in the past.</p>
+          <p class="example">Classes <span class="blue">were suspended</span>.</p>
+        </div>
+        <div class="card">
+          <h3>Past Perfect</h3>
+          <p>Use it for an action that happened before another past action.</p>
+          <p class="example">Students <span class="highlight">had declared</span> an assembly.</p>
+        </div>
+      </div>
+      <div class="slide-number">4 / 11</div>
+    </section>
+
+    <section>
+      <h2>Cause and effect</h2>
+      <div class="formula">
+        Effect in Simple Past + because / after + Cause in Past Perfect
+      </div>
+      <div class="example" style="margin-top: 32px;">
+        Classes <span class="blue">were cancelled</span> because students <span class="highlight">had organized</span> protests.
+      </div>
+      <p class="small">Ask yourself: Which action happened first?</p>
+      <div class="slide-number">5 / 11</div>
+    </section>
+
+    <section>
+      <h2>Practice 1: Match causes and effects</h2>
+      <table>
+        <thead>
+          <tr>
+            <th>Effects</th>
+            <th>Causes</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>1. Classes were interrupted.</td>
+            <td>A. Students had organized a strike.</td>
+          </tr>
+          <tr>
+            <td>2. Some exams were postponed.</td>
+            <td>B. The campus had been closed.</td>
+          </tr>
+          <tr>
+            <td>3. Some students missed deadlines.</td>
+            <td>C. Academic activities had been suspended.</td>
+          </tr>
+        </tbody>
+      </table>
+      <p class="teacher-note">Task: Match the ideas and write complete sentences using because or after.</p>
+      <div class="slide-number">6 / 11</div>
+    </section>
+
+    <section>
+      <h2>Practice 2: Transform the sentences</h2>
+      <div class="card">
+        <p><strong>Example:</strong></p>
+        <p>Students declared a strike. Classes were suspended.</p>
+        <p>➡ Classes were suspended because students <span class="highlight">had declared</span> a strike.</p>
+      </div>
+      <div class="grid" style="margin-top: 24px;">
+        <div class="card">Students blocked the entrances. Some buildings were closed.</div>
+        <div class="card">The university suspended activities. Teachers postponed evaluations.</div>
+        <div class="card">Students reached agreements. Classes resumed.</div>
+        <div class="card">Some students added the course late. They missed previous activities.</div>
+      </div>
+      <div class="slide-number">7 / 11</div>
+    </section>
+
+    <section>
+      <h2>Practice 3: Reconstruct the timeline</h2>
+      <p>Put the events in logical order. Then write 3 sentences using Past Perfect and Simple Past.</p>
+      <div class="timeline">
+        <div class="event">The university reopened.</div>
+        <div class="event">Students declared a permanent assembly.</div>
+        <div class="event">Classes were suspended.</div>
+        <div class="event">Teachers resumed lessons.</div>
+        <div class="event">Some evaluations were rescheduled.</div>
+      </div>
+      <p class="teacher-note">Useful connectors: because · after · when · as a result</p>
+      <div class="slide-number">8 / 11</div>
+    </section>
+
+    <section>
+      <h2>Speaking task</h2>
+      <h3>Explain what happened</h3>
+      <div class="card">
+        <p><strong>Scenario:</strong></p>
+        <p>You are explaining the recent academic strike at Univalle to an international student.</p>
+      </div>
+      <div class="grid" style="margin-top: 24px;">
+        <div class="card">
+          <h3>Student A</h3>
+          <p>Explain the events clearly.</p>
+        </div>
+        <div class="card">
+          <h3>Student B</h3>
+          <p>Ask questions: Why? What happened first? What happened after that?</p>
+        </div>
+      </div>
+      <div class="slide-number">9 / 11</div>
+    </section>
+
+    <section>
+      <h2>Speaking requirements</h2>
+      <div class="soft">
+        <ul>
+          <li>Use <strong>because</strong>, <strong>after</strong>, or <strong>when</strong>.</li>
+          <li>Use the <strong>Past Perfect</strong> at least 3 times.</li>
+          <li>Use the <strong>Simple Past</strong> to explain the result.</li>
+          <li>Speak for 2–3 minutes with your partner.</li>
+        </ul>
+      </div>
+      <div class="example" style="margin-top: 28px;">
+        Activities resumed after the university <span class="highlight">had reached</span> agreements with students.
+      </div>
+      <div class="slide-number">10 / 11</div>
+    </section>
+
+    <section class="closing">
+      <h2>Closure</h2>
+      <h3>Exit ticket</h3>
+      <div class="card">
+        <p>Write 3 sentences explaining the academic strike using:</p>
+        <ul>
+          <li>Simple Past</li>
+          <li>Past Perfect</li>
+          <li>A cause-effect connector</li>
+        </ul>
+      </div>
+      <div class="card" style="margin-top: 24px;">
+        <p><strong>Sentence starter:</strong></p>
+        <p>Classes were suspended because students had...</p>
+      </div>
+      <div class="slide-number">11 / 11</div>
+    </section>
+
+  </main>
+</body>
+</html>
